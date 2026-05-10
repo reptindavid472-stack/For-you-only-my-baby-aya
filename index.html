@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Aya</title>
+    <style>
+        body { margin: 0; background: #010103; color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+        
+        #photo-area { text-align: center; margin-top: 40px; position: relative; z-index: 10; }
+        #photo-container {
+            width: 140px; height: 140px;
+            border: 2px solid #1e90ff;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(255,255,255,0.05);
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(30, 144, 255, 0.4);
+        }
+        #photo-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        #controls { position: fixed; bottom: 40px; width: 100%; z-index: 100; display: flex; flex-direction: column; align-items: center; }
+        .btn { width: 200px; padding: 15px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .bloom-btn { background: #1e90ff; color: white; font-size: 18px; }
+
+        #message-box {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 5, 20, 0.98);
+            display: none;
+            z-index: 500;
+            overflow-y: auto;
+            padding: 40px 25px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .message-content { max-width: 500px; margin: 0 auto; text-align: left; line-height: 1.8; white-space: pre-line; }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="photo-area">
+        <div id="photo-container">
+            <img src="us.jpg" alt="Our Photo">
+        </div>
+    </div>
+
+    <div id="controls">
+        <button class="btn bloom-btn" onclick="startTheMagic()">Click 💙</button>
+    </div>
+
+    <div id="message-box">
+        <h2 style="color:#4db8ff; text-align: center; margin-bottom: 30px;">My dearest Aya,</h2>
+        <div class="message-content">
+            Alam kong nagkamali ako, at alam kong nasaktan kita sa mga ginawa ko, lalo na sa pag-like ko ng posts ng ibang babae. Sorry kasi hindi ko agad nakita kung gaano kasakit at kabigat ’yon para sa’yo. Hindi ko naisip agad yung epekto ng actions ko sa nararamdaman mo, at pinagsisisihan ko ’yon ngayon.
+
+            Ayokong maramdaman mong kulang ka o may dahilan para pagdudahan ang sarili mo dahil sa akin. Ayokong isingin mong hindi kita pinapahalagahan o na hindi ka enough, kasi ang totoo, sobra-sobra ka pa. Mahal na mahal kita, at wala akong gustong gawin na makakasakit o magpaparamdam sa’yo na hindi ka sapat. Nagkulang lang talaga ako sa pagiging sensitive at sa pag-intindi sa mga bagay na makakaapekto sa puso mo.
+
+            Gusto kong maging mas mabuting lalaki — hindi lang para sa sarili ko, kundi para sa atin at para sa’yo. Gusto kong matutong maging mas maingat sa kilos ko, mas consistent sa pagpaparamdam ng assurance, at mas marunong magbigay sa’yo ng peace of mind na deserve mo. Ayokong puro salita lang; gusto kong ipakita sa gawa na kaya kong magbago at mas piliin ka araw-araw.
+
+            Hindi ko hinihinging kalimutan mo agad lahat ng sakit na naidulot ko. Ang hinihiling ko lang sana ay mabigyan mo pa ako ng pagkakataon na itama ang mga pagkukulang ko at patunayan sa’yo kung gaano kita kamahal.
+
+            I’m truly sorry, mahal. Ikaw pa rin at ikaw lang.
+        </div>
+        <button class="btn bloom-btn" style="margin: 40px auto; display: block;" onclick="location.reload()">Start Over</button>
+    </div><script> const canvas = document.getElementById('canvas'); const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let active = false; let bloom = 0; let hearts = []; function startTheMagic() { active = true; document.getElementById('controls').style.display = 'none'; } class Heart { constructor() { this.reset(); this.y = Math.random() * canvas.height; } reset() { this.x = Math.random() * canvas.width; this.y = canvas.height + 20; this.size = Math.random() * 8 + 4; this.speed = Math.random() * 1.5 + 0.5; this.opacity = Math.random() * 0.5 + 0.2; } draw() { ctx.save(); ctx.globalAlpha = this.opacity; ctx.fillStyle = "#4db8ff"; ctx.translate(this.x, this.y); ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(-this.size, -this.size, -this.size*1.5, this.size/2, 0, this.size*1.5); ctx.bezierCurveTo(this.size*1.5, this.size/2, this.size, -this.size, 0, 0); ctx.fill(); ctx.restore(); } update() { this.y -= this.speed; if(this.y < -30) this.reset(); this.draw(); } } for(let i=0; i<25; i++) hearts.push(new Heart()); function drawFlower(x, y, size) { ctx.save(); ctx.translate(x, y); ctx.shadowBlur = 20; ctx.shadowColor = "#1e90ff"; for(let i=0; i<6; i++) { ctx.beginPath(); ctx.rotate(Math.PI/3); ctx.ellipse(size, 0, size, size/2, 0, 0, Math.PI*2); ctx.fillStyle = "#1e90ff"; ctx.fill(); } ctx.restore(); } function animate() { ctx.clearRect(0,0, canvas.width, canvas.height); hearts.forEach(h => h.update()); if(active) { if(bloom < 35) bloom += 0.3; else document.getElementById('message-box').style.display = 'block'; let cx = canvas.width/2; let cy = canvas.height; ctx.strokeStyle = "#1a472a"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy-250); ctx.stroke(); drawFlower(cx, cy-250, bloom); } requestAnimationFrame(animate); } animate(); </script> </body> </html>
+    
